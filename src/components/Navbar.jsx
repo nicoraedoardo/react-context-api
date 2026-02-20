@@ -1,34 +1,37 @@
 import { Link } from "react-router-dom";
+import { useContext } from "react";
+import { BudgetContext } from "../context/BudgetContext";
 
 function Navbar() {
+  const { budgetMode, setBudgetMode } = useContext(BudgetContext);
+
   return (
     <nav className="navbar navbar-expand-lg navbar-dark bg-dark">
-      <div className="container">
-        <Link className="navbar-brand" to="/">
-          MiniShop
-        </Link>
-
+      <div className="container d-flex justify-content-between align-items-center">
         <div>
-          <ul className="navbar-nav">
-            <li className="nav-item">
-              <Link className="nav-link" to="/">
-                Home
-              </Link>
-            </li>
+          <Link className="navbar-brand me-3" to="/">
+            MiniShop
+          </Link>
 
-            <li className="nav-item">
-              <Link className="nav-link" to="/chi-siamo">
-                Chi Siamo
-              </Link>
-            </li>
+          <Link className="nav-link d-inline text-white me-3" to="/">
+            Home
+          </Link>
 
-            <li className="nav-item">
-              <Link className="nav-link" to="/prodotti">
-                Prodotti
-              </Link>
-            </li>
-          </ul>
+          <Link className="nav-link d-inline text-white me-3" to="/chi-siamo">
+            Chi Siamo
+          </Link>
+
+          <Link className="nav-link d-inline text-white" to="/prodotti">
+            Prodotti
+          </Link>
         </div>
+
+        <button
+          className="btn btn-warning"
+          onClick={() => setBudgetMode(!budgetMode)}
+        >
+          {budgetMode ? "Disattiva Modalità Budget" : "Attiva Modalità Budget"}
+        </button>
       </div>
     </nav>
   );
